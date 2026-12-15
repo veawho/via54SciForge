@@ -227,9 +227,11 @@ WORKBENCH_HTML = r"""<!DOCTYPE html>
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
 body {
   margin: 0;
+  overflow-x: clip;
+  max-width: 100%;
   font-family: var(--v54-font-sans);
   font-size: var(--v54-text-base);
   line-height: 1.55;
@@ -251,9 +253,9 @@ code, pre, kbd, .v54-mono { font-family: var(--v54-font-mono); }
 
 /* v5.0 A1 Theme Lockup Contract */
 .logo-light { display: inline-flex; align-items: center; }
-.logo-dark { display: none; align-items: center; }
-[data-theme="dark"] .logo-light { display: none; }
-[data-theme="dark"] .logo-dark { display: inline-flex; }
+.logo-dark { display: none !important; align-items: center; }
+[data-theme="dark"] .logo-light { display: none !important; }
+[data-theme="dark"] .logo-dark { display: inline-flex !important; }
 
 @media (prefers-reduced-transparency: reduce) {
   :root, [data-theme="light"] {
@@ -382,6 +384,19 @@ code, pre, kbd, .v54-mono { font-family: var(--v54-font-mono); }
 }
 @media (max-width: 860px) {
   .v54-mobile-nav { display: flex; }
+}
+@media (max-width: 640px) {
+  .v54-navbar { padding: 8px 10px 0; }
+  .v54-nav-inner { padding: 6px 10px; gap: 6px; min-height: 52px; }
+  .v54-nav-brand { gap: 6px; min-width: 0; }
+  .v54-nav-brand img { height: 22px; }
+  .v54-nav-brand .v54-pill { display: none; }
+  .v54-nav-actions { gap: 5px; }
+  .v54-nav-actions .v54-seg-btn { min-height: 36px; padding: 4px 8px; }
+  .v54-nav-actions .v54-theme-label { display: none; }
+  .v54-nav-toggle { width: 38px; height: 38px; min-height: 38px; }
+  .v54-mobile-nav { inset: auto 8px calc(8px + env(safe-area-inset-bottom, 0px)) 8px; padding: 5px; gap: 2px; max-width: calc(100vw - 16px); }
+  .v54-mobile-nav-item { min-width: 0; padding: 6px 2px; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 
 /* Marvis 3-Column Workbench Shell */
@@ -643,8 +658,8 @@ input:focus, select:focus { outline: none; border-color: var(--v54-accent); box-
       </div>
 
       <div class="v54-seg" role="group" aria-label="Theme">
-        <button type="button" id="theme-btn-light" class="v54-seg-btn is-active" aria-pressed="true" onclick="setTheme('light')">☀ Light</button>
-        <button type="button" id="theme-btn-dark" class="v54-seg-btn" aria-pressed="false" onclick="setTheme('dark')">☾ Dark</button>
+        <button type="button" id="theme-btn-light" class="v54-seg-btn is-active" aria-pressed="true" aria-label="Light" onclick="setTheme('light')">☀ <span class="v54-theme-label">Light</span></button>
+        <button type="button" id="theme-btn-dark" class="v54-seg-btn" aria-pressed="false" aria-label="Dark" onclick="setTheme('dark')">☾ <span class="v54-theme-label">Dark</span></button>
       </div>
 
       <button type="button" id="v54NavToggle" class="v54-nav-toggle" aria-expanded="false" aria-controls="v54MobileDrawer" aria-label="Menu" onclick="toggleMobileDrawer()">☰</button>
