@@ -44,7 +44,29 @@ def test_fastapi_endpoints_and_workbench_ui(tmp_path: Path):
 
     r_home = client.get("/")
     assert r_home.status_code == 200
+    assert client.head("/").status_code == 200
     assert "via54SciForge" in r_home.text
+    for marker in (
+        "via54_theme",
+        "data-theme",
+        "v54-sidebar",
+        "v54-seg",
+        "v54-tabular",
+        "--v54-touch-min: 44px",
+        'id="topic"',
+        'id="bench"',
+        'id="offline"',
+        'id="litq"',
+        'id="lit_off"',
+        'id="sim_tmpl"',
+        'id="sim_seed"',
+        'id="evo_bench"',
+        'id="evo_gens"',
+        'id="kbq"',
+        'id="status"',
+        'id="out"',
+    ):
+        assert marker in r_home.text
 
     r_health = client.get("/api/v1/health")
     assert r_health.status_code == 200 and r_health.json()["status"] == "ok"
