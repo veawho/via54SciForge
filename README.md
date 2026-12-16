@@ -86,3 +86,11 @@ via54-sciforge-mcp
 ```powershell
 .venv\Scripts\pytest.exe -v
 ```
+
+---
+
+## 🌐 Architecture & Technical Comparison | via54Lab Portal
+
+- **Canonical Blog Comparison / 深度对比与架构解析**：[via54SciForge vs Elicit, Consensus & AI-Scientist-v2: Deterministic 7-Pillar Autonomous Science](https://via54.net/index/blog/sciforge-vs-elicit-consensus-ai-scientist.html)
+- **Live App Workbench / 在线演示工作台**：[via54.net/sciforge/](https://via54.net/sciforge/)
+- **via54Lab Studio Portal & Enterprise Solutions / 实验室总入口与企业级方案**：[via54.net/index/](https://via54.net/index/) · [Enterprise Solutions](https://via54.net/index/solutions.html)
