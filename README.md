@@ -30,6 +30,18 @@
 
 ## 1. Architecture Overview · 七柱闭环架构
 
+### Comparison: `via54SciForge` vs Elicit, Consensus & Local Deep Research
+
+| Capability | **via54SciForge** (Open-Source) | Elicit / Consensus | Local Deep Research | AI-Scientist-v2 |
+|---|---|---|---|---|
+| **Local-First & Sovereign KB** | Yes (SQLite FTS5 + HippoRAG2 PPR, air-gapped ready) | Cloud-only | Partial (Ollama + local files) | Local scripts, no persistent KB |
+| **Multi-Source DOI Audit** | 5 sources (OpenAlex, PubMed, arXiv, S2, EuropePMC) + PDF Producer check | Proprietary index | Web/arXiv/PubMed | Limited literature lookup |
+| **AST-Sandboxed SciPy Stats & Evolution** | Yes (AST sandbox + 3-island MAP-Elites + BH-FDR) | No | No | ML tree-search only |
+| **Deliverables (Paper + 12-Slide PPTX)** | IMRaD `.md`/`.tex`/`.docx` + editable `.pptx` + HTML | Table / summary export | Markdown report | LaTeX paper |
+| **MCP Server (13 Tools)** | Built-in CLI + FastAPI + MCP | Cloud web app | Basic MCP | No |
+
+> **Full English Engineering Benchmark**: [via54SciForge vs Elicit, Consensus & AI-Scientist-v2 (EN)](https://via54.net/index/en/blog/sciforge-vs-elicit-consensus-ai-scientist.html) · [English Product Page](https://via54.net/index/en/project-via54sciforge.html)
+
 `via54SciForge` synthesizes the proven engineering strengths of **`via54Medit` (v5.4.52)** with state-of-the-art 2025–2026 open-source scientific agents across GitHub, Reddit, and HuggingFace:
 
 | Pillar / 能力柱 | Open-Source & `via54Medit` Lineage / 技术渊源 | Implemented Engine / 本项目实装引擎 |
