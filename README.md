@@ -17,8 +17,14 @@
   <a href="https://via54.net/mcp"><strong>🔌 MCP Index</strong></a> · 
   <a href="https://via54.net/index/services.html?utm_source=github&utm_medium=readme&utm_campaign=via54SciForge"><strong>🛠️ 私有化部署 / 定制开发评估（30秒测算）</strong></a>
 </p>
-<p align="center"><sub>Enterprise private deployment, RAG tuning &amp; custom MCP integration — <a href="https://via54.net/index/services.html?utm_source=github&utm_medium=readme&utm_campaign=via54SciForge">get a 30s estimate &amp; full source code delivery on via54.net</a>.</sub></p>
+<p align="center"><sub>Want this running behind your firewall in 2–4 weeks? — <a href="https://via54.net/index/services.html?utm_source=github&utm_medium=readme&utm_campaign=via54SciForge">get a 30s estimate &amp; full source code delivery on via54.net</a>.</sub></p>
 <!-- via54Lab-growth-cta:end -->
+
+<!-- via54Lab-tagline:start -->
+> **丢给它一个课题，还你论文、实验和演示稿。**
+>
+> *Hand it a question. Get back the literature, the simulation, and the deck.*
+<!-- via54Lab-tagline:end -->
 
 # via54SciForge · 全能自主科研引擎
 
