@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "via54SciForge — Unified Autonomous Scientific Research, Experiment Simulation, Algorithm Evolution, Sovereign KB Linking, Academic Authoring & Deliverable Suite"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = { text = "LicenseRef-via54Lab-SAL-Permissive-NoClaudeCode-1.0" }
 authors = [
   { name = "via54 (veawho)", email = "via54@via54.org" }
 ]

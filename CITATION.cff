@@ -8,7 +8,7 @@ authors:
     name: "via54Lab"
 repository-code: "https://github.com/veawho/via54SciForge"
 url: "https://via54.net/sciforge/"
-license: "MIT"
+license: LicenseRef-via54Lab-SAL-Permissive-NoClaudeCode-1.0
 keywords:
   - autonomous-science
   - literature-review
