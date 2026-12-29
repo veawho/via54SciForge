@@ -1,0 +1,95 @@
+# via54SciForge
+
+> via54SciForge 是科研全流程自动化引擎（「七支柱」：文献检索、综述合成、实验仿真、算法进化、知识图谱、论文写作、报告交付），以 MCP server 形式通过 stdio 暴露 13 个工具，可直接驱动 agent 完成从检索到成稿的闭环。
+
+- MCP 传输：stdio（JSON-RPC 2.0；协议走 stdout，日志走 stderr）
+- MCP 入口：`src/via54sciforge/interfaces/mcp_server.py`
+- 工具总数：13（只读 6 / 非只读 7）
+- 说明：本文所有相对路径均以仓库根为基准；工具名与读写属性直接从源码核对，不采用 README 宣传口径。
+
+## MCP 工具
+
+| 工具 | 用途 | 读写 |
+|---|---|---|
+| `sciforge_doctor` | 自检 Python 栈、Sovereign KB 状态、已配置的 LLM 提供方与 Office COM 可用性 | 只读 |
+| `sciforge_lit_search` | 并发多源文献检索（OpenAlex/PubMed/arXiv/Semantic Scholar/EuropePMC），附 PRISMA 计数 | 只读（联网） |
+| `sciforge_pdf_audit` | 判定 PDF 生产真伪（real_pdf/reportlab_wrap/chrome_screenshot）并抽取 DOI/NCT | 只读 |
+| `sciforge_claim_verify` | 把定量论断与 PDF 原文做语义数值等价比对，输出五步溯源链；给了 `highlight_png` 时写入高亮图（destructiveHint=true） | 写 |
+| `sciforge_research_synthesize` | 检索后做 ASReview 式主动学习排序、PaperQA2 段落打分、矛盾检测与假设挖掘 | 只读（联网） |
+| `sciforge_simulate_experiment` | 新建沙箱 run 执行 SciPy 统计仿真并做 Benjamini-Hochberg FDR 校正 | 写 |
+| `sciforge_evolve_algorithm` | 新建 run 以 MAP-Elites 多岛 + UCB1 bandit 进化算法并做新颖性拒绝 | 写（联网） |
+| `sciforge_kb_stats` | 只读检查 Sovereign KB（via54_kb.db、gold_vault_node_z.db）文档与节点计数 | 只读 |
+| `sciforge_kb_search` | 对 Sovereign KB 做 FTS5 全文 + 概念匹配的严格只读检索 | 只读 |
+| `sciforge_kb_link_graph` | 新建 run 构建 LightRAG + HippoRAG2 个性化 PageRank 多跳语义图 | 写 |
+| `sciforge_write_paper` | 用 run 内已有产物撰写双语稿件（Markdown/TeX/BibTeX/DOCX），含引用锚定与同行评审 | 写（联网） |
+| `sciforge_deliver_report_and_ppt` | 由 run 产物生成双语报告（MD/HTML/DOCX）与 12 页 PPTX 及双源 manifest | 写 |
+| `sciforge_run_full_pipeline` | 端到端串跑七支柱：检索、综述、仿真、算法进化、图谱、写作、报告交付 | 写（联网） |
+
+## 安装与启动
+
+### 本地 stdio 启动
+
+```bash
+python -m pip install -e .
+via54-sciforge-mcp
+```
+
+- 安装后由 `pyproject.toml` 注册 `via54-sciforge-mcp` 可执行入口（内部调用 `create_mcp_server()` 后 `main()`）。
+- MCP 客户端配置示例：
+
+```json
+{"mcpServers":{"via54sciforge":{"command":"via54-sciforge-mcp"}}}
+```
+
+### Docker
+
+```bash
+docker build -t via54sciforge .
+docker run --rm -i -e VIA54_LLM_PROVIDER=deepseek -e VIA54_LLM_API_KEY=*** via54sciforge
+```
+
+镜像内 `pip install .` 后 `CMD ["via54-sciforge-mcp"]`，以 uid 10001 非 root 运行；`-i` 必须保留。
+
+### 运行产物位置
+
+- 6 个会新建 run 的工具（`sciforge_simulate_experiment`、`sciforge_evolve_algorithm`、`sciforge_kb_link_graph`、`sciforge_write_paper`、`sciforge_deliver_report_and_ppt`、`sciforge_run_full_pipeline`）均在独立 run 目录内落盘，后续工具通过 `run_dir` 读取产物。
+- 只读工具（`sciforge_kb_stats`、`sciforge_kb_search`）对 Sovereign KB 无写操作。
+
+## 环境变量
+
+| 变量 | 作用 | 必要性 |
+|---|---|---|
+| `VIA54_LLM_PROVIDER` | LLM 提供方选择（如 deepseek/glm/openai） | 用到 LLM 的工具必需 |
+| `VIA54_LLM_MODEL` | LLM 模型名 | 可选 |
+| `VIA54_LLM_ENDPOINT` | 自定义 LLM endpoint | 可选 |
+| `VIA54_LLM_API_KEY` | 通用 LLM 密钥 | 按提供方 |
+| `ZHIPUAI_API_KEY` | 智谱密钥（LLM 路由） | 按提供方 |
+| `GLM_API_KEY` | GLM 密钥（LLM 路由） | 按提供方 |
+| `OPENAI_API_KEY` | OpenAI 密钥（LLM 路由） | 按提供方 |
+| `DEEPSEEK_API_KEY` | DeepSeek 密钥（LLM 路由） | 按提供方 |
+| `SENSENOVA_API_KEY` | SenseNova 密钥（LLM 路由） | 按提供方 |
+| `VIA54_MEDIT_BIN` | 协同调用 via54Medit 时的 medit 可执行文件路径 | 可选 |
+| `VIA54_ROOT_PATH` | FastAPI 接口层根路径（`interfaces/api.py`）；MCP stdio 不读取 | 可选 |
+
+## 关键文档入口
+
+- [`README.md`](README.md) — 能力矩阵、七支柱说明与安装步骤
+- [`CHANGELOG.md`](CHANGELOG.md) — 版本变更记录
+- [`AGENTS.md`](AGENTS.md) — 面向 agent 的仓库约定
+- [`SECURITY.md`](SECURITY.md) — 安全策略
+- [`LICENSE`](LICENSE) — 许可证全文与 SPDX 标识符
+- [`glama.json`](glama.json) — Glama 目录元数据
+- [`pyproject.toml`](pyproject.toml) — 包元数据、可执行入口与 `license` 字段
+- [`Dockerfile`](Dockerfile) — 容器构建与 stdio 启动方式
+- [`src/via54sciforge/interfaces/mcp_server.py`](src/via54sciforge/interfaces/mcp_server.py) — MCP server 实现（13 个工具与 annotations）
+
+## 离线与联网
+
+- `sciforge_lit_search`、`sciforge_research_synthesize`、`sciforge_evolve_algorithm`、`sciforge_write_paper`、`sciforge_run_full_pipeline` 具 `openWorldHint=true`，会访问外部网络；其余工具可离线运行。
+- 多个工具支持 `offline` 开关，离线模式下仅使用本地 Sovereign KB 与既有产物。
+
+## 许可证
+
+- SPDX 标识符：`LicenseRef-via54Lab-SAL-Permissive-NoClaudeCode-1.0`
+- 全文：[`LICENSE`](LICENSE)（本仓库根目录；以上述标识符为准）
+- 商用/二次分发前请阅读 `LICENSE` 全文，注意其中对特定 AI 编码助手的使用限制条款。
