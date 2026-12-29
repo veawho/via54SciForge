@@ -13,7 +13,7 @@ paths:
   gold_db: "Z:/KnowledgeBase_HotCache/gold_vault_node_z.db"
   hotcache_dir: "Z:/KnowledgeBase_HotCache"
   okf_catalog: "D:/KnowledgeBase/.kb_system/okf_dcat3_catalog.json"
-  medit_bin: "F:/agent/ai/projects/via54Medit/bin/medit.exe"
+  medit_bin: ""  # 通过环境变量 VIA54_MEDIT_BIN 或本机配置注入，不内置绝对路径
 
 llm:
   provider: "auto" # auto | mmx | glm | openai | deepseek | sensenova | ollama | offline

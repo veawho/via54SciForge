@@ -28,7 +28,8 @@ class PathsConfig(BaseModel):
     gold_db: str = "Z:/KnowledgeBase_HotCache/gold_vault_node_z.db"
     hotcache_dir: str = "Z:/KnowledgeBase_HotCache"
     okf_catalog: str = "D:/KnowledgeBase/.kb_system/okf_dcat3_catalog.json"
-    medit_bin: str = "F:/agent/ai/projects/via54Medit/bin/medit.exe"
+    # 不再内置绝对路径：优先 VIA54_MEDIT_BIN（或配置文件），缺省为空字符串，由调用方按需校验
+    medit_bin: str = Field(default_factory=lambda: os.environ.get("VIA54_MEDIT_BIN", ""))
 
     def resolve_path(self, raw: str) -> Path:
         p = Path(raw)
