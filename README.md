@@ -36,9 +36,34 @@
 
 ## 📦 安装与 MCP 客户端配置 / Install & MCP Client Setup
 
-### 1. 安装（当前为源码安装）
+### 1. 安装
 
-`via54sciforge` **尚未发布到 PyPI**（`pyproject.toml` 中 `name = "via54sciforge"`、`requires-python = ">=3.11"`），当前只能从源码安装：
+**首选：PyPI 安装（v1.0.0 已上线）**
+
+```bash
+pip install via54sciforge==1.0.0
+```
+
+装完即得两个入口：
+
+| 命令 | 用途 |
+| --- | --- |
+| `via54-sciforge` | CLI（`doctor` / `lit` / `research` / `simulate` / `evolve` / `kb` / `write` / `deliver` / `run` / `serve` / `mcp` 子命令） |
+| `via54-sciforge-mcp` | stdio MCP 服务端（13 个工具） |
+
+需要 Python 3.11+（`requires-python = ">=3.11"`）。
+
+**uv 方式（不装进全局环境）**
+
+```bash
+uvx --from via54sciforge via54-sciforge          # 直接跑 CLI
+uvx --from via54sciforge via54-sciforge-mcp      # 直接跑 MCP 服务
+```
+
+> 国内默认 PyPI 镜像可能存在同步延迟，若提示找不到 `1.0.0` 这个版本，可加 `--index-url https://pypi.org/simple/` 改用官方源重试：
+> `pip install via54sciforge==1.0.0 --index-url https://pypi.org/simple/`
+
+**备选：源码安装**
 
 ```bash
 git clone https://github.com/veawho/via54SciForge.git
