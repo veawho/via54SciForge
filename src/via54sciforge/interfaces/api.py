@@ -2040,6 +2040,10 @@ def create_app(config: Optional[SciForgeConfig] = None) -> FastAPI:
     root_path = os.environ.get("VIA54_ROOT_PATH", "")
     app = FastAPI(title="via54SciForge API", version=__version__, root_path=root_path)
 
+    from via54sciforge.interfaces.routers import create_system_router
+
+    app.include_router(create_system_router())
+
     @app.get("/", response_class=HTMLResponse)
     @app.head("/", include_in_schema=False, response_class=HTMLResponse)
     def workbench() -> str:
