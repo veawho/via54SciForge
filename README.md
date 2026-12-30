@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.veawho/via54sciforge -->
+
 <!-- via54Lab-brand-header:start -->
 <div align="center">
   <img src="./assets/via54-icon-128.png?v=70" alt="via54SciForge" width="64" height="64" />
@@ -41,7 +43,7 @@
 **首选：PyPI 安装（v1.0.0 已上线）**
 
 ```bash
-pip install via54sciforge==1.0.0
+pip install via54sciforge==1.0.1
 ```
 
 装完即得两个入口：
@@ -61,7 +63,7 @@ uvx --from via54sciforge via54-sciforge-mcp      # 直接跑 MCP 服务
 ```
 
 > 国内默认 PyPI 镜像可能存在同步延迟，若提示找不到 `1.0.0` 这个版本，可加 `--index-url https://pypi.org/simple/` 改用官方源重试：
-> `pip install via54sciforge==1.0.0 --index-url https://pypi.org/simple/`
+> `pip install via54sciforge==1.0.1 --index-url https://pypi.org/simple/`
 
 **备选：源码安装**
 
