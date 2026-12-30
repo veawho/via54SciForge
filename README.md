@@ -34,6 +34,76 @@
 
 ---
 
+## 📦 安装与 MCP 客户端配置 / Install & MCP Client Setup
+
+### 1. 安装（当前为源码安装）
+
+`via54sciforge` **尚未发布到 PyPI**（`pyproject.toml` 中 `name = "via54sciforge"`、`requires-python = ">=3.11"`），当前只能从源码安装：
+
+```bash
+git clone https://github.com/veawho/via54SciForge.git
+cd via54SciForge
+python -m venv .venv && . .venv/bin/activate    # Windows: .\.venv\Scripts\Activate.ps1
+pip install .                                   # 提供 via54-sciforge 与 via54-sciforge-mcp
+
+# 开发态（改源码即生效）
+pip install -e .
+
+# 不保留仓库目录
+pip install "git+https://github.com/veawho/via54SciForge.git"
+```
+
+### 2. Claude Code
+
+```bash
+claude mcp add via54sciforge -- via54-sciforge-mcp
+
+# 需要走真实 LLM 通路时再带凭据
+claude mcp add via54sciforge -e VIA54_LLM_PROVIDER=deepseek -e VIA54_LLM_API_KEY=<YOUR_KEY> -- via54-sciforge-mcp
+```
+
+### 3. Cursor / 通用客户端（`mcpServers`）
+
+```json
+{
+  "mcpServers": {
+    "via54sciforge": {
+      "command": "via54-sciforge-mcp",
+      "args": [],
+      "env": {
+        "VIA54_LLM_PROVIDER": "deepseek",
+        "VIA54_LLM_API_KEY": "<YOUR_KEY>"
+      }
+    }
+  }
+}
+```
+
+`env` 可整体省略：13 个工具中的文献检索、实验仿真、KB 查询都不要求 LLM 凭据，只有需要 LLM 改写或摘要时才填。
+
+### 4. VS Code（GitHub Copilot）
+
+写进 `~/.copilot/mcp-config.json` 或工作区根目录的 `.mcp.json`（用 `mcpServers`）：
+
+```json
+{
+  "mcpServers": {
+    "via54sciforge": {
+      "command": "via54-sciforge-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+### 5. 能力与权限
+
+- **网络**：调用 OpenAlex / PubMed / arXiv / Semantic Scholar / EuropePMC 公开 API（`offline=true` 时全部跳过）；可选 LLM 端点（`VIA54_LLM_ENDPOINT`）。
+- **文件系统**：读取调用方传入的 PDF / 手稿路径；写入 `runs/<run_id>/`（相对当前工作目录），内含论文 `.md` / `.tex` / `.docx`、图表与 12 页 PPTX。
+- **本地知识库**：对 `via54_kb.db` / `gold_vault_node_z.db` 只做只读查询，不写入、不迁移。
+- **凭据**：无强制凭据；LLM 能力需 `VIA54_LLM_API_KEY` 或 provider 原生 key（`OPENAI_API_KEY` / `DEEPSEEK_API_KEY` / `ZHIPUAI_API_KEY` 等），未配置时相关工具回落到确定性实现。
+- **默认写入位置**：工作目录下的 `runs/`，每次调用生成一个 `run_id` 子目录。
+
 ## 1. Architecture Overview · 七柱闭环架构
 
 ### Comparison: `via54SciForge` vs Elicit, Consensus & Local Deep Research
@@ -66,7 +136,7 @@
 
 ```powershell
 # 1. Activate environment / 激活虚拟环境
-cd C:\Users\via54\.gemini\antigravity\scratch\via54SciForge
+cd via54SciForge
 .\.venv\Scripts\Activate.ps1
 
 # 2. Honest system diagnostics / 系统能力诚实自检
